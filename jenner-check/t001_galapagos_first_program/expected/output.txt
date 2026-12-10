@@ -1,0 +1,125 @@
+                                     First SAS program: Galapagos biodiversity data                                    1
+                                                                                 06:57 Thursday, December 10, 2026
+
+             Obs    Island      Species    Endemics     Area     Elevation    Nearest    Scruz    Adjacent
+
+               1    Baltra         58         23        25.09        346        0.6        0.6        1.84
+               2    Bartolom       31         21         1.24        109        0.6       26.3      572.33
+               3    Caldwell        3          3         0.21        114        2.8       58.7        0.78
+               4    Champion       25          9         0.10         46        1.9       47.4        0.18
+               5    Coamano         2          1         0.05         77        1.9        1.9      903.82
+               6    Daphne.M       18         11         0.34        119        8.0        8.0        1.84
+               7    Darwin         24          0         2.33        368        6.0       12.0        2.85
+               8    Eden           10          7         0.03         42        0.4        0.4       17.95
+               9    Enderby         8          4         0.18        112        2.6       50.2        0.10
+              10    Espanola       97         26        58.27        198        1.1       88.3        0.57
+              11    Fernandi       93         35       634.49       1494        4.3       95.3     4669.32
+              12    Gardner1       58         17         0.57         49        1.1       93.1       58.27
+
+                                     First SAS program: Galapagos biodiversity data                                    2
+                                                                                 06:57 Thursday, December 10, 2026
+
+                                                  The MEANS Procedure
+
+                    Variable      N            Mean         Std Dev         Minimum         Maximum
+                    -------------------------------------------------------------------------------
+                    Species      12      35.5833333      33.3778869       2.0000000      97.0000000
+                    Endemics     12      13.0833333      11.2124795       0.0000000      35.0000000
+                    Area         12      60.2416667     181.6743483       0.0300000     634.4900000
+                    Elevation    12     256.1666667     404.8249528      42.0000000    1494.0000000
+                    Nearest      12       2.6083333       2.3735123       0.4000000       8.0000000
+                    Scruz        12      40.1833333      37.2784323       0.4000000      95.3000000
+                    Adjacent     12     519.1541667    1338.8082341       0.1000000    4669.3200000
+                    -------------------------------------------------------------------------------
+
+                                     First SAS program: Galapagos biodiversity data                                    3
+                                                                                 06:57 Thursday, December 10, 2026
+
+                              Plot of Species*Area.  Legend: A = 1 obs, B = 2 obs, etc.                               
+
+100 +                                                                                                                 
+    |        A                                                                                A                       
+    |                                                                                                                 
+    |                                                                                                                 
+ 80 +                                                                                                                 
+    |                                                                                                                 
+    |                                                                                                                 
+    |                                                                                                                 
+ 60 +A   A                                                                                                            
+    |                                                                                                                 
+    |                                                                                                                 
+    |                                                                                                                 
+ 40 +                                                                                                                 
+    |                                                                                                                 
+    |A                                                                                                                
+    |B                                                                                                                
+ 20 +A                                                                                                                
+    |                                                                                                                 
+    |B                                                                                                                
+    |A                                                                                                                
+  0 +A                                                                                                                
+    ++---------------------------+---------------------------+---------------------------+---------------------------+
+      0                          200                         400                         600                         800
+                                                            Area
+
+
+                         Galapagos biodiversity data: numbers of species vs island area (km^2)                         4
+                                                                                 06:57 Thursday, December 10, 2026
+
+PROC GPLOT Output
+Data: WORK.GALAPAGOS
+
+Variables: Island, Species, Endemics, Area, Elevation, Nearest, Scruz, Adjacent
+
+    Island     Species    Endemics        Area   Elevation     Nearest       Scruz    Adjacent
+----------  ----------  ----------  ----------  ----------  ----------  ----------  ----------
+    Baltra          58          23       25.09         346         0.6         0.6        1.84
+  Bartolom          31          21        1.24         109         0.6        26.3      572.33
+  Caldwell           3           3        0.21         114         2.8        58.7        0.78
+  Champion          25           9         0.1          46         1.9        47.4        0.18
+   Coamano           2           1        0.05          77         1.9         1.9      903.82
+  Daphne.M          18          11        0.34         119           8           8        1.84
+    Darwin          24           0        2.33         368           6          12        2.85
+      Eden          10           7        0.03          42         0.4         0.4       17.95
+   Enderby           8           4        0.18         112         2.6        50.2         0.1
+  Espanola          97          26       58.27         198         1.1        88.3        0.57
+  Fernandi          93          35      634.49        1494         4.3        95.3     4669.32
+  Gardner1          58          17        0.57          49         1.1        93.1       58.27
+
+Species: N=12, Min=2, Max=97, Mean=35.5833, Sum=427
+Endemics: N=12, Min=0, Max=35, Mean=13.0833, Sum=157
+Area: N=12, Min=0.03, Max=634.49, Mean=60.2417, Sum=722.9000000000001
+Elevation: N=12, Min=42, Max=1494, Mean=256.1667, Sum=3074
+Nearest: N=12, Min=0.4, Max=8, Mean=2.6083, Sum=31.300000000000004
+Scruz: N=12, Min=0.4, Max=95.3, Mean=40.1833, Sum=482.20000000000005
+Adjacent: N=12, Min=0.1, Max=4669.32, Mean=519.1542, Sum=6229.85
+                         Galapagos biodiversity data: numbers of species vs island area (km^2)                         5
+                                                                                 06:57 Thursday, December 10, 2026
+
+PROC GPLOT Output
+Data: WORK.GALAPAGOS
+
+Variables: Island, Species, Endemics, Area, Elevation, Nearest, Scruz, Adjacent
+
+    Island     Species    Endemics        Area   Elevation     Nearest       Scruz    Adjacent
+----------  ----------  ----------  ----------  ----------  ----------  ----------  ----------
+    Baltra          58          23       25.09         346         0.6         0.6        1.84
+  Bartolom          31          21        1.24         109         0.6        26.3      572.33
+  Caldwell           3           3        0.21         114         2.8        58.7        0.78
+  Champion          25           9         0.1          46         1.9        47.4        0.18
+   Coamano           2           1        0.05          77         1.9         1.9      903.82
+  Daphne.M          18          11        0.34         119           8           8        1.84
+    Darwin          24           0        2.33         368           6          12        2.85
+      Eden          10           7        0.03          42         0.4         0.4       17.95
+   Enderby           8           4        0.18         112         2.6        50.2         0.1
+  Espanola          97          26       58.27         198         1.1        88.3        0.57
+  Fernandi          93          35      634.49        1494         4.3        95.3     4669.32
+  Gardner1          58          17        0.57          49         1.1        93.1       58.27
+
+Species: N=12, Min=2, Max=97, Mean=35.5833, Sum=427
+Endemics: N=12, Min=0, Max=35, Mean=13.0833, Sum=157
+Area: N=12, Min=0.03, Max=634.49, Mean=60.2417, Sum=722.9000000000001
+Elevation: N=12, Min=42, Max=1494, Mean=256.1667, Sum=3074
+Nearest: N=12, Min=0.4, Max=8, Mean=2.6083, Sum=31.300000000000004
+Scruz: N=12, Min=0.4, Max=95.3, Mean=40.1833, Sum=482.20000000000005
+Adjacent: N=12, Min=0.1, Max=4669.32, Mean=519.1542, Sum=6229.85
