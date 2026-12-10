@@ -1,0 +1,163 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3          /* write a small sample galapagos.dat (header line + 12 islands) for the script to read */
+4          filename gdat "galapagos.dat";
+NOTE: Fileref GDAT assigned to galapagos.dat.
+5          data _null_;
+6            file gdat;
+7            put "Island Species Endemics Area Elevation Nearest Scruz Adjacent";
+8            put "Baltra 58 23 25.09 346 0.6 0.6 1.84";
+9            put "Bartolome 31 21 1.24 109 0.6 26.3 572.33";
+10           put "Caldwell 3 3 0.21 114 2.8 58.7 0.78";
+11           put "Champion 25 9 0.10 46 1.9 47.4 0.18";
+12           put "Coamano 2 1 0.05 77 1.9 1.9 903.82";
+13           put "Daphne.Major 18 11 0.34 119 8.0 8.0 1.84";
+14           put "Darwin 24 0 2.33 368 6.0 12.0 2.85";
+15           put "Eden 10 7 0.03 42 0.4 0.4 17.95";
+16           put "Enderby 8 4 0.18 112 2.6 50.2 0.10";
+17           put "Espanola 97 26 58.27 198 1.1 88.3 0.57";
+18           put "Fernandina 93 35 634.49 1494 4.3 95.3 4669.32";
+19           put "Gardner1 58 17 0.57 49 1.1 93.1 58.27";
+20         run;
+NOTE: Writing to fileref gdat (/tmp/work/r_c33613207f7649dfbe1a424df8af2373/galapagos.dat)
+
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+21         filename gdat clear;
+NOTE: Fileref GDAT cleared.
+22         /* library the script saves its datasets into */
+23         libname STAT0023 ".";
+NOTE: Library STAT0023 assigned path=..
+24
+25         /*********************************************************************/
+26         /*********************************************************************/
+27         /*********************************************************************/
+28         /*****                                                           *****/
+29         /*****              STAT0023: a first SAS program                *****/
+30         /*****                                                           *****/
+31         /*********************************************************************/
+32         /*********************************************************************/
+33         /*********************************************************************/
+34
+35         /*      The next command labels each page in the output              */
+36
+37         TITLE "First SAS program: Galapagos biodiversity data";
+38
+39         /*      Read the data, and store in a SAS dataset called Galapagos.  */
+40         /*      Note that SAS needs to know the variable names (which are    */
+41         /*      given on the first line of the data file), but which are     */
+42         /*      not read directly - notice the FIRSTOBS=2 argument, which    */
+43         /*      tells SAS to start reading the observations from line 2      */
+44         /*      of the data file. Notice also the dollar symbol "$" after    */
+45         /*      "Island": this tells SAS that "Island" is a character        */
+46         /*      variable and not numeric.                                    */
+47
+48         DATA Galapagos;
+49         	INFILE "galapagos.dat" FIRSTOBS=2;
+50         	INPUT Island $ Species Endemics Area Elevation Nearest Scruz Adjacent;
+51         RUN;
+NOTE: Reading from file 'galapagos.dat' (galapagos.dat)
+
+NOTE: 12 records were read from the infile 'galapagos.dat'.
+NOTE: The data set WORK.GALAPAGOS has 12 observations and 8 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+52
+53         /*      Show the data      */
+54
+55         PROC PRINT;
+56         RUN;
+
+NOTE: There were 12 observations read from the data set WORK.GALAPAGOS.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+57
+58         /*      Summarise the numeric variables	    */
+59
+60         PROC MEANS;
+61         RUN;
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+62
+63         /*      Plot number of species against island area	*/
+64
+65         PROC PLOT;
+66         	PLOT Species*Area;
+67         RUN;
+68
+69         /*	A "high-quality" (according to SAS) plot. Notice the use of global   */
+70         /*	commands TITLE and SYMBOL1 to define the plot heading and symbol     */
+71         /*      colour / type.                                                       */
+72
+73         TITLE "Galapagos biodiversity data: numbers of species vs island area (km^2)";
+74         SYMBOL1 VALUE=dot CV=blue; /*change axis label and dot colors*/
+75         PROC GPLOT DATA=Galapagos;
+NOTE: PROC PLOT produced 1 plot(s) from 12 observations.
+NOTE: PROCEDURE PLOT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+76         	PLOT Species*Area / HAXIS=axis1 VAXIS=axis2;
+77         	AXIS1 LABEL=("Island area (km^2)");
+78         	AXIS2 LABEL=("Number of species");
+79         RUN;
+80         QUIT;   /*    "quit" needed for proc gplot interactive annotation allowed up to here)  */
+NOTE: PROCEDURE GPLOT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+81
+82         /*		And with log scales		*/
+83
+84         PROC GPLOT DATA=Galapagos;
+85         	PLOT Species*Area / HAXIS=axis1 VAXIS=axis2;
+86         	AXIS1 LABEL=("Island area (km^2)") LOGBASE=10;
+87         	AXIS2 LABEL=("Number of species") LOGBASE=10;
+88         RUN;
+89         QUIT;   /*    "quit" needed for proc gplot interactive annotation allowed up to here)  */
+NOTE: PROCEDURE GPLOT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+90
+91
+92         DATA STAT0023.galapagos;
+93         SET Galapagos;  /*save galapagos into the desired file*/
+94         RUN;
+
+NOTE: There were 12 observations read from the data set WORK.GALAPAGOS.
+NOTE: The data set STAT0023.GALAPAGOS has 12 observations and 8 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+95
+96         DATA STAT0023.Galapagos;INFILE "galapagos.dat" FIRSTOBS=2;
+97         INPUT Island $ Species Endemics Area Elevation Nearest Scruz Adjacent;
+98         RUN; /*read galapagos directly into the desired file*/
+NOTE: Reading from file 'galapagos.dat' (galapagos.dat)
+
+NOTE: 12 records were read from the infile 'galapagos.dat'.
+NOTE: The data set STAT0023.GALAPAGOS has 12 observations and 8 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
